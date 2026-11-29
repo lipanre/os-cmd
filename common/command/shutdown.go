@@ -9,11 +9,18 @@ import (
 type ShutDownCommand struct {
 	// 关机延迟时间, 单位: ms
 	DelayTime int64
+	// Force 是否强制重启
+	Force bool
 }
 
 func (command *ShutDownCommand) DoOnWindows() {
 	fmt.Printf("do on windows shutdown command: delay time is %ds\n", command.DelayTime)
-	err := exec.Command("shutdown", "/s", "/t", fmt.Sprintf("%d", command.DelayTime)).Run()
+
+	args := []string{"/s", "/t", fmt.Sprintf("%d", command.DelayTime)}
+	if command.Force {
+		args = append(args, "/f")
+	}
+	err := exec.Command("shutdown", args...).Run()
 	if err != nil {
 		fmt.Printf("shutdown command error: %s\n", err.Error())
 		return

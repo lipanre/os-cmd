@@ -18,5 +18,5 @@ func main() {
 		_ = fmt.Errorf("cannot find executor for %s", runtime.GOOS)
 		runtime.Goexit()
 	}
-	executor.Execute(&command.ShutDownCommand{DelayTime: 10})
+	executor.Execute(&command.ShutDownCommand{DelayTime: 10, Force: false})
 }
