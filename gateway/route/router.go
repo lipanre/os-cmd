@@ -3,11 +3,11 @@ package route
 import "net/http"
 
 func init() {
-	http.HandleFunc("/hardBeat", hardBeat)
+	http.HandleFunc("/heartbeat", heartbeat)
 }
 
-func hardBeat(w http.ResponseWriter, req *http.Request) {
-	_, err := w.Write([]byte("Hard Beat"))
+func heartbeat(w http.ResponseWriter, req *http.Request) {
+	_, err := w.Write([]byte("heartbeat"))
 	if err != nil {
 		return
 	}
